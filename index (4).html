@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ezinote: a calm, private notes app for Android</title>
+<meta name="description" content="Ezinote is a calm notes app for Android. Live formatting, tasks, reminders and instant search, all 100% offline. Write clearly. Keep it yours.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%2312795A'/%3E%3Ccircle cx='24' cy='29' r='4' fill='%23fff'/%3E%3Ccircle cx='40' cy='29' r='4' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5FAF7; --surface:#FFFFFF; --ink:#0C1F18; --ink2:#46594F; --line:#D5E4DB;
+  --green:#12795A; --green2:#0E6449; --mint:#D6F3E4; --on-green:#FFFFFF;
+  --deep:#0A2A21; --bright:#2BD9A0; --amber:#F6B73C; --focus:#12795A;
+  --serif:'Newsreader',Georgia,'Times New Roman',serif;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --glow:rgba(43,217,160,.3);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#08130F; --surface:#10221B; --ink:#E8F3EC; --ink2:#9DB5A9; --line:#1F392E;
+    --green:#3DDBA5; --green2:#2BC490; --mint:#123A2B; --on-green:#07140F; --deep:#0C2A20; --focus:#3DDBA5}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--green);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* buttons: compact */
+.btn{display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:10px;font:600 15px/1 var(--sans);text-decoration:none;border:1px solid transparent;white-space:nowrap}
+.btn.primary{background:var(--bright);color:#062A1F}
+.btn.primary:hover{background:#5CE6B5}
+.btn.ghost{color:#DDF3E8;border-color:rgba(255,255,255,.28)}
+.btn.ghost:hover{background:rgba(255,255,255,.08)}
+.btn.solid{background:var(--green);color:var(--on-green)}
+.btn.solid:hover{background:var(--green2)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(#0B2F25,#071A14)}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(55% 70% at 76% 46%,rgba(43,217,160,.34),transparent 70%),
+  linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px) 0 0/52px 52px,
+  linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px) 0 0/52px 52px;
+  -webkit-mask-image:radial-gradient(85% 90% at 60% 40%,#000 40%,transparent 100%);mask-image:radial-gradient(85% 90% at 60% 40%,#000 40%,transparent 100%)}
+.hero .wrap{position:relative}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.brand{font:500 22px var(--serif);color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:10px}
+.brand i{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#B9EBD0,#2BD9A0 60%,#12795A)}
+.menu{display:flex;align-items:center;gap:22px}
+.menu a:not(.btn){color:#B7D3C5;text-decoration:none;font-size:15px;font-weight:500}
+.menu a:not(.btn):hover{color:#fff}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:center;padding:44px 0 84px}
+h1{font:500 clamp(42px,6vw,70px)/1.03 var(--serif);letter-spacing:-.02em;margin:0 0 20px;color:#fff}
+h1 em{font-style:italic;color:#5CE6B5}
+.lede{font-size:18px;color:#B7D3C5;max-width:32em;margin:0 0 26px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;margin:30px 0 0;padding:0;font-size:14px;color:#9CC4B2}
+.trust li::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--bright);margin-right:9px}
+.hint{text-align:center;font-size:13.5px;color:#8FB5A3;margin:34px 0 0}
+
+
+.stage{display:grid;place-items:center;min-height:310px;touch-action:manipulation}
+.orb{--gx:0;--gy:0;position:relative;width:220px;height:220px;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  background:radial-gradient(circle at calc(36% - var(--gx)*.5%) calc(28% - var(--gy)*.5%),#B9EBD0 0,#4FA67F 45%,#1F5A45 100%);
+  box-shadow:inset 0 -14px 28px rgba(20,57,44,.38),inset 0 8px 16px rgba(255,255,255,.16);animation:float 5s ease-in-out infinite}
+.orb::before{content:"";position:absolute;left:22%;top:13%;width:34%;height:17%;border-radius:50%;background:#fff;opacity:.5;
+  transform:translate(calc(var(--gx)*-.8px),calc(var(--gy)*-.8px)) rotate(-28deg);filter:blur(1px)}
+.orb::after{content:"";position:absolute;left:50%;bottom:-48px;width:130px;height:16px;margin-left:-65px;border-radius:50%;background:radial-gradient(closest-side,rgba(20,57,44,.28),transparent)}
+.face{position:absolute;inset:0;transform:translate(calc(var(--gx)*.9px),calc(var(--gy)*.9px)) rotate(calc(var(--gx)*.3deg))}
+.eyes{position:absolute;left:0;right:0;top:36%;display:flex;justify-content:center;gap:40px;transform:translate(calc(var(--gx)*.7px),calc(var(--gy)*.7px))}
+.eye{width:32px;height:42px;border-radius:50%;background:#14392c;position:relative;transition:transform .09s ease-out,height .18s,width .18s,background .18s,margin .18s}
+.eye i{position:absolute;border-radius:50%;background:#fff}
+.eye .c1{width:12px;height:12px;left:8px;top:8px;transform:translate(calc(var(--gx)*.25px),calc(var(--gy)*.25px))}
+.eye .c2{width:5px;height:5px;right:7px;bottom:9px;opacity:.8}
+.mouth{position:absolute;left:50%;top:62%;transform:translateX(-50%);width:32px;height:auto}.mouth.open{display:none;width:38px}
+.blush{position:absolute;top:58%;width:28px;height:15px;border-radius:50%;background:#F4A9A0;opacity:.5;transition:opacity .2s}
+.blush.l{left:15%}.blush.r{right:15%}
+.zz{position:absolute;right:2px;top:-8px;font:italic 500 26px var(--serif);color:var(--green);opacity:0;transition:opacity .4s;pointer-events:none}
+.blink .eye{transform:scaleY(.08)}
+.sleepy .eye{transform:scaleY(.36)}
+.sleepy .zz{opacity:.85;animation:zz 3s ease-in-out infinite}
+.happy .eye{height:20px;width:34px;margin-top:10px;background:transparent;border-top:6px solid #14392c;border-radius:50% 50% 0 0}
+.happy .eye i{display:none}
+.happy .mouth.smile{display:none}.happy .mouth.open{display:block}
+.happy .blush{opacity:.85}
+@keyframes float{50%{transform:translateY(-12px)}}
+@keyframes zz{50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.orb,.sleepy .zz{animation:none}.eye{transition:none}html{scroll-behavior:auto}}
+
+
+/* sections */
+section.block{padding:88px 0}
+h2{font:500 clamp(30px,4.2vw,44px)/1.1 var(--serif);letter-spacing:-.015em;margin:0 0 14px}
+.sub{color:var(--ink2);max-width:36em;margin:0 0 14px}
+.split{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+.win{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 30px 60px -30px rgba(10,42,33,.45);overflow:hidden}
+.win-bar{display:flex;align-items:center;gap:7px;padding:13px 18px;border-bottom:1px solid var(--line);background:var(--mint)}
+.win-bar span{width:10px;height:10px;border-radius:50%;background:var(--green);opacity:.35}
+.win-bar b{margin-left:10px;font-size:13px;font-weight:600;color:var(--green)}
+.win-body{padding:28px 30px 30px}
+.win-body h3{font:500 28px/1.2 var(--serif);margin:0 0 12px}
+.win-body p{margin:0 0 16px;font-size:16px;max-width:none}
+.win-body .who{color:var(--green);font-weight:600}
+.ck{list-style:none;margin:0 0 22px;padding:0}
+.ck li{display:flex;align-items:center;gap:12px;height:34px;font-size:16px}
+.ck li::before{content:"";width:18px;height:18px;border-radius:50%;border:2px solid var(--green);flex:none}
+.ck li.done{color:var(--ink2);text-decoration:line-through}
+.ck li.done::before{background:var(--green);box-shadow:inset 0 0 0 3px var(--surface)}
+.tw{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.tw table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px}
+.tw th,.tw td{height:42px;padding:0 16px;text-align:left;vertical-align:middle}
+.tw td+td,.tw th+th{text-align:right;font-variant-numeric:tabular-nums}
+.tw th{background:var(--mint);color:var(--green);font-weight:600}
+.tw tr+tr td{border-top:1px solid var(--line)}
+.tw tr.total td{font-weight:700;background:var(--bg)}
+.tint{background:var(--mint)}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:34px}
+.t{grid-column:span 3;border-radius:20px;padding:28px;border:1px solid var(--line);background:var(--surface);overflow:hidden}
+.t h3{font:600 19px/1.3 var(--sans);margin:0 0 8px}
+.t p{margin:0;color:var(--ink2);font-size:15px}
+.t.w4{grid-column:span 4}.t.w2{grid-column:span 2}
+.t.mint{background:var(--mint);border-color:transparent}
+.t.deep{background:var(--deep);border-color:transparent;color:#fff}
+.t.deep p{color:#A9C9BA}
+.vis{margin-top:22px}
+.chain{display:flex;align-items:center}
+.chain span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;color:var(--green)}
+.chain i{flex:0 0 56px;height:2px;background:var(--green);position:relative}
+.chain i::after{content:"";position:absolute;right:-1px;top:-4px;width:9px;height:9px;border-radius:50%;background:var(--green)}
+.rows3 div{display:flex;align-items:center;gap:12px;height:34px;font-size:14.5px;color:#D5EBE0}
+.rows3 div::before{content:"";width:16px;height:16px;border-radius:50%;border:2px solid var(--bright);flex:none}
+.rows3 div.d{text-decoration:line-through;color:#7FA896}
+.rows3 div.d::before{background:var(--bright);box-shadow:inset 0 0 0 3px var(--deep)}
+.sbar{display:flex;align-items:center;height:42px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:15px;gap:10px}
+.sbar::before{content:"";width:12px;height:12px;border:2px solid var(--ink2);border-radius:50%}
+.hit{margin-top:10px;font-size:14.5px;color:var(--ink2)}
+.hit mark{background:var(--amber);color:#2B1B00;border-radius:4px;padding:0 3px}
+.sw{display:flex;gap:10px}
+.sw i{width:34px;height:34px;border-radius:50%;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 0;padding:0;list-style:none}
+.chips li{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 16px;font-size:14.5px;font-weight:500}
+.band{background:var(--deep);color:#fff;padding:84px 0;position:relative;overflow:hidden}
+.band::before{content:"";position:absolute;right:-120px;top:-140px;width:520px;height:520px;background:radial-gradient(closest-side,rgba(43,217,160,.28),transparent);pointer-events:none}
+.band .wrap{position:relative}
+.band h2{color:#fff}
+.band .sub{color:#A9C9BA}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:30px 0 32px}
+.facts div{border-top:2px solid var(--bright);padding-top:14px}
+.facts b{display:block;font-size:17px;margin-bottom:4px}
+.facts span{color:#A9C9BA;font-size:15px}
+.end{text-align:center;padding:92px 0 80px}
+.end .sub{margin:0 auto 24px}
+footer{border-top:1px solid var(--line);padding:24px 0 44px;color:var(--ink2);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+footer a{color:var(--ink2);margin-left:20px;text-decoration:none}
+footer a:hover{color:var(--green)}
+@media (max-width:900px){
+  .hero-grid,.split{grid-template-columns:1fr;gap:34px}
+  .hero-grid{padding:12px 0 60px}.stage{order:-1;min-height:260px}
+  .orb{width:176px;height:176px}.eyes{gap:30px}.eye{width:26px;height:35px}
+  .t,.t.w4,.t.w2{grid-column:span 6}
+  .facts{grid-template-columns:1fr}
+  section.block{padding:60px 0}.menu a:not(.btn){display:none}
+}
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="#top"><i></i>Ezinote</a>
+      <nav class="menu" aria-label="Main"><a href="#features">Features</a><a href="privacy.html">Privacy</a><a class="btn ghost" href="mailto:eecosmic@gmail.com">Contact</a></nav>
+    </header>
+    <div class="hero-grid" id="top">
+      <div>
+        <h1>Write clearly.<br><em>Keep it yours.</em></h1>
+        <p class="lede">Ezinote is a calm notes app for Android. Live formatting, tasks and reminders, and instant search. It works completely offline, with no account.</p>
+        <div class="cta">
+          <a class="btn primary" href="privacy.html">How your notes stay private</a>
+          <a class="btn ghost" href="#features">See features</a>
+        </div>
+        <ul class="trust"><li>100% offline</li><li>No account</li><li>No ads or tracking</li></ul>
+      </div>
+      <div>
+<div class="stage" aria-hidden="true">
+      <div class="orb" id="orb">
+        <div class="face">
+          <div class="blush l"></div><div class="blush r"></div>
+          <div class="eyes"><div class="eye"><i class="c1"></i><i class="c2"></i></div><div class="eye"><i class="c1"></i><i class="c2"></i></div></div>
+          <svg class="mouth smile" viewBox="0 0 40 20" aria-hidden="true"><path d="M6 5 Q20 18 34 5" fill="none" stroke="#14392c" stroke-width="4" stroke-linecap="round"/></svg>
+          <svg class="mouth open" viewBox="0 0 44 30" aria-hidden="true"><path d="M4 4 Q22 7 40 4 Q38 27 22 27 Q6 27 4 4Z" fill="#14392c"/><path d="M13 22 Q22 15 31 22 Q27 27 22 27 Q17 27 13 22Z" fill="#F4A0A8"/></svg>
+        </div>
+        <span class="zz">z</span>
+      </div>
+    </div>
+        <p class="hint">This is Lumi. Move around, or tap to say hi.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="block" id="writing">
+    <div class="split">
+      <div>
+        <h2>Write without symbols</h2>
+        <p class="sub">Headings, bold text, lists, links and tables appear as you type. No code characters to learn and nothing to clean up afterwards.</p>
+        <p class="sub">When you want your notes elsewhere, export them in standard formats. They are always yours to take.</p>
+      </div>
+      <div class="win" aria-hidden="true">
+        <div class="win-bar"><span></span><span></span><span></span><b>Today</b></div>
+        <div class="win-body">
+          <h3>Saturday plans</h3>
+          <p>Pick up the <b>cake</b> before noon, then meet <span class="who">Riya</span> at the café.</p>
+          <ul class="ck"><li class="done">Book the table</li><li>Buy candles</li><li>Wrap the gift</li></ul>
+          <div class="tw"><table>
+            <colgroup><col style="width:60%"><col style="width:40%"></colgroup>
+            <tr><th>Item</th><th>Cost</th></tr>
+            <tr><td>Cake</td><td>₹850</td></tr>
+            <tr><td>Candles</td><td>₹120</td></tr>
+            <tr class="total"><td>Total</td><td>₹970</td></tr>
+          </table></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="tint">
+  <div class="wrap">
+    <section class="block" id="features">
+      <h2>Made for everyday notes</h2>
+      <p class="sub">The things you reach for most, kept simple.</p>
+      <div class="bento">
+        <div class="t w4 mint"><h3>Notes that connect</h3><p>Link one note to another and see which notes link back. Organize with folders and nested tags.</p>
+          <div class="vis chain" aria-hidden="true"><span>Trip to Goa</span><i></i><span>Packing list</span></div></div>
+        <div class="t w2 deep"><h3>Tasks without clutter</h3><p>A separate list with due dates and reminders.</p>
+          <div class="vis rows3" aria-hidden="true"><div class="d">Pay rent</div><div>Call the dentist</div><div>Renew insurance</div></div></div>
+        <div class="t"><h3>Find anything fast</h3><p>Instant search with filters for checklists, images, voice notes and reminders.</p>
+          <div class="vis" aria-hidden="true"><div class="sbar">cake</div><div class="hit">Pick up the <mark>cake</mark> before noon</div></div></div>
+        <div class="t"><h3>Looks the way you like</h3><p>Light, dark or follow your system. Pick an accent color and a writing font.</p>
+          <div class="vis sw" aria-hidden="true"><i style="background:#12795A"></i><i style="background:#2563EB"></i><i style="background:#7C3AED"></i><i style="background:#E11D48"></i><i style="background:#D97706"></i><i style="background:#475569"></i></div></div>
+      </div>
+      <ul class="chips"><li>Today note</li><li>Voice notes</li><li>Photos</li><li>Tables</li><li>Checklists</li><li>Home screen widgets</li><li>Fingerprint lock</li><li>Import from Keep, Notion, Evernote</li><li>Export anytime</li></ul>
+    </section>
+  </div>
+</div>
+
+<section class="band" id="privacy">
+  <div class="wrap">
+    <h2>Nothing leaves your phone.</h2>
+    <p class="sub">Your notes live on your device. You choose where any backup goes.</p>
+    <div class="facts">
+      <div><b>No account</b><span>Open the app and start writing.</span></div>
+      <div><b>No tracking</b><span>No ads, no analytics, no data collected.</span></div>
+      <div><b>Locked notes</b><span>Protect private notes with your fingerprint or face.</span></div>
+    </div>
+    <a class="btn primary" href="privacy.html">Read the privacy policy</a>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="end">
+    <h2>Think. Note. Done.</h2>
+    <p class="sub">Ezinote is built by one person, and every message gets read.</p>
+    <a class="btn solid" href="mailto:eecosmic@gmail.com">eecosmic@gmail.com</a>
+  </section>
+</div>
+
+<footer><div class="wrap"><span>Ezinote, a private notes app.</span><span><a href="privacy.html">Privacy policy</a><a href="mailto:eecosmic@gmail.com">Contact</a></span></div></footer>
+
+<script>
+(function(){
+
+  var orb=document.getElementById('orb');
+  var calm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(orb){
+    var tx=0,ty=0,cx=0,cy=0,raf=0,sleepT=0,happyT=0;
+    var has=function(c){return orb.classList.contains(c)};
+    var paint=function(){orb.style.setProperty('--gx',cx.toFixed(2));orb.style.setProperty('--gy',cy.toFixed(2))};
+    var loop=function(){
+      cx+=(tx-cx)*.14;cy+=(ty-cy)*.14;paint();
+      raf=(Math.abs(tx-cx)>.02||Math.abs(ty-cy)>.02)?requestAnimationFrame(loop):0;
+    };
+    var go=function(){if(!raf)raf=requestAnimationFrame(loop)};
+    var rest=function(){clearTimeout(sleepT);sleepT=setTimeout(function(){
+      orb.classList.add('sleepy');tx=0;ty=5;go();},9000)};
+    var wake=function(){if(has('sleepy'))orb.classList.remove('sleepy');rest()};
+    var happy=function(){
+      wake();orb.classList.add('happy');clearTimeout(happyT);
+      happyT=setTimeout(function(){orb.classList.remove('happy')},1500);
+    };
+    orb.addEventListener('pointerdown',happy);
+    if(!calm){
+      window.addEventListener('pointermove',function(e){
+        var r=orb.getBoundingClientRect();
+        var dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
+        var d=Math.max(1,Math.hypot(dx,dy)),m=Math.min(1,d/220);
+        tx=dx/d*14*m;ty=dy/d*12*m;go();wake();
+      },{passive:true});
+      var blink=function(){
+        if(!has('happy')&&!has('sleepy')){
+          orb.classList.add('blink');
+          setTimeout(function(){orb.classList.remove('blink')},120);
+          if(Math.random()<.2)setTimeout(function(){orb.classList.add('blink');
+            setTimeout(function(){orb.classList.remove('blink')},110)},260);
+        }
+        setTimeout(blink,2600+Math.random()*3400);
+      };
+      setTimeout(blink,1800);
+    }
+    rest();
+  }
+
+})();
+</script>
+</body>
+</html>
