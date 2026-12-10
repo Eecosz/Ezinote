@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ezinote: a calm, private notes app for Android</title>
+<meta name="description" content="Ezinote is a calm notes app for Android. Live formatting, tasks, reminders and search, all 100% offline. Write clearly. Keep it yours.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%231F5A45'/%3E%3Ccircle cx='24' cy='29' r='4' fill='%23fff'/%3E%3Ccircle cx='40' cy='29' r='4' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3F7F4; --surface:#FFFFFF; --ink:#16241D; --ink2:#51615A; --line:#D8E2DB;
+  --green:#1F5A45; --green2:#2F7A5C; --mint:#DCEFE4; --on-green:#FFFFFF;
+  --band:#143D2E; --on-band:#E7F1EA; --glow:rgba(95,191,147,.35); --focus:#1F5A45;
+  --serif:'Newsreader',Georgia,'Times New Roman',serif;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0E1713; --surface:#15221C; --ink:#E7F1EA; --ink2:#9DB2A6; --line:#26382F;
+    --green:#7FD0A8; --green2:#4FA67F; --mint:#183A2B; --on-green:#0E1713;
+    --band:#12281F; --on-band:#E7F1EA; --glow:rgba(95,191,147,.28); --focus:#7FD0A8;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--green);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.brand{font:500 22px var(--serif);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:10px}
+.brand i{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#A8E0C2,var(--green2) 55%,var(--green));box-shadow:0 0 0 4px var(--glow)}
+.menu a{color:var(--ink2);text-decoration:none;margin-left:22px;font-size:15px;font-weight:500}
+.menu a:hover{color:var(--green)}
+
+/*ORB-START*/
+.stage{display:grid;place-items:center;min-height:310px;touch-action:manipulation}
+.orb{--gx:0;--gy:0;position:relative;width:220px;height:220px;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  background:radial-gradient(circle at calc(36% - var(--gx)*.5%) calc(28% - var(--gy)*.5%),#B9EBD0 0,#4FA67F 45%,#1F5A45 100%);
+  box-shadow:inset 0 -14px 28px rgba(20,57,44,.38),inset 0 8px 16px rgba(255,255,255,.16);animation:float 5s ease-in-out infinite}
+.orb::before{content:"";position:absolute;left:22%;top:13%;width:34%;height:17%;border-radius:50%;background:#fff;opacity:.5;
+  transform:translate(calc(var(--gx)*-.8px),calc(var(--gy)*-.8px)) rotate(-28deg);filter:blur(1px)}
+.orb::after{content:"";position:absolute;left:50%;bottom:-48px;width:130px;height:16px;margin-left:-65px;border-radius:50%;background:radial-gradient(closest-side,rgba(20,57,44,.28),transparent)}
+.face{position:absolute;inset:0;transform:translate(calc(var(--gx)*.9px),calc(var(--gy)*.9px)) rotate(calc(var(--gx)*.3deg))}
+.eyes{position:absolute;left:0;right:0;top:36%;display:flex;justify-content:center;gap:40px;transform:translate(calc(var(--gx)*.7px),calc(var(--gy)*.7px))}
+.eye{width:32px;height:42px;border-radius:50%;background:#14392c;position:relative;transition:transform .09s ease-out,height .18s,width .18s,background .18s,margin .18s}
+.eye i{position:absolute;border-radius:50%;background:#fff}
+.eye .c1{width:12px;height:12px;left:8px;top:8px;transform:translate(calc(var(--gx)*.25px),calc(var(--gy)*.25px))}
+.eye .c2{width:5px;height:5px;right:7px;bottom:9px;opacity:.8}
+.mouth{position:absolute;left:50%;top:62%;transform:translateX(-50%);width:32px;height:auto}.mouth.open{display:none;width:38px}
+.blush{position:absolute;top:58%;width:28px;height:15px;border-radius:50%;background:#F4A9A0;opacity:.5;transition:opacity .2s}
+.blush.l{left:15%}.blush.r{right:15%}
+.zz{position:absolute;right:2px;top:-8px;font:italic 500 26px var(--serif);color:var(--green);opacity:0;transition:opacity .4s;pointer-events:none}
+.blink .eye{transform:scaleY(.08)}
+.sleepy .eye{transform:scaleY(.36)}
+.sleepy .zz{opacity:.85;animation:zz 3s ease-in-out infinite}
+.happy .eye{height:20px;width:34px;margin-top:10px;background:transparent;border-top:6px solid #14392c;border-radius:50% 50% 0 0}
+.happy .eye i{display:none}
+.happy .mouth.smile{display:none}.happy .mouth.open{display:block}
+.happy .blush{opacity:.85}
+@keyframes float{50%{transform:translateY(-12px)}}
+@keyframes zz{50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.orb,.sleepy .zz{animation:none}.eye{transition:none}html{scroll-behavior:auto}}
+/*ORB-END*/
+
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;padding:30px 0 64px}
+h1{font:500 clamp(40px,6.6vw,72px)/1.04 var(--serif);letter-spacing:-.015em;margin:0 0 20px}
+h1 em{font-style:italic;color:var(--green)}
+.lede{font-size:19px;color:var(--ink2);max-width:33em;margin:0 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}
+.btn{display:inline-block;background:var(--green);color:var(--on-green);font-weight:600;padding:14px 24px;border-radius:12px;text-decoration:none}
+.btn:hover{background:var(--green2)}
+.hint{text-align:center;font-size:14px;color:var(--ink2);margin:30px 0 0}
+
+section.block{padding:72px 0;border-top:1px solid var(--line)}
+h2{font:500 clamp(28px,4vw,40px)/1.15 var(--serif);margin:0 0 16px;letter-spacing:-.01em}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+p{margin:0 0 14px;max-width:38em}
+.paper{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:30px 30px 26px;box-shadow:0 24px 50px -28px rgba(20,57,44,.45);transform:rotate(1.2deg)}
+.paper h3{font:500 26px/1.2 var(--serif);margin:0 0 10px}
+.paper p{font-size:16px;margin-bottom:12px}
+.paper .tag{color:var(--green);font-weight:500}
+.ck{list-style:none;margin:0 0 16px;padding:0}
+.ck li{display:flex;align-items:center;gap:12px;padding:6px 0;font-size:16px}
+.ck li::before{content:"";width:18px;height:18px;border-radius:50%;border:2px solid var(--green2);flex:none}
+.ck li.done{color:var(--ink2);text-decoration:line-through}
+.ck li.done::before{background:var(--green2);box-shadow:inset 0 0 0 3px var(--surface)}
+.paper table{width:100%;border-collapse:collapse;font-size:15px}
+.paper th,.paper td{text-align:left;padding:8px 10px;border:1px solid var(--line)}
+.paper th{background:var(--mint);color:var(--green);font-weight:600}
+dl.rows{margin:26px 0 0;max-width:780px}
+.row{display:grid;grid-template-columns:230px 1fr;gap:6px 28px;padding:18px 0;border-top:1px solid var(--line)}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row dt{font:500 22px/1.3 var(--serif)}
+.row dd{margin:0;color:var(--ink2)}
+.band{background:var(--band);color:var(--on-band);padding:76px 0}
+.band h2{color:var(--on-band)}
+.band p{color:#B9CFC2}
+.band ul{list-style:none;padding:0;margin:22px 0 30px;display:flex;flex-wrap:wrap;gap:12px}
+.band li{border:1px solid #3B5F4E;border-radius:999px;padding:8px 16px;font-size:15px;color:var(--on-band)}
+.band .btn{background:#E7F1EA;color:#143D2E}
+.band .btn:hover{background:#fff}
+.end{text-align:center;padding:76px 0 64px}
+.end p{margin:0 auto 22px}
+footer{border-top:1px solid var(--line);padding:24px 0 44px;color:var(--ink2);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+footer a{color:var(--ink2);margin-left:18px}
+@media (max-width:860px){
+  .hero,.split{grid-template-columns:1fr;gap:28px}
+  .hero{padding-top:6px}.stage{order:-1;min-height:260px}
+  .orb{width:176px;height:176px}.eyes{gap:30px}.eye{width:26px;height:35px}
+  .row{grid-template-columns:1fr}.paper{transform:none}
+  section.block{padding:52px 0}.menu a:first-child{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#top"><i></i>Ezinote</a>
+    <nav class="menu" aria-label="Main"><a href="#features">Features</a><a href="privacy.html">Privacy</a><a href="mailto:eecosmic@gmail.com">Contact</a></nav>
+  </header>
+
+  <div class="hero" id="top">
+    <div>
+      <h1>Write clearly. <em>Keep it yours.</em></h1>
+      <p class="lede">Ezinote is a calm notes app for Android. Write with live formatting, keep your tasks close, and find anything fast. It works completely offline, with no account.</p>
+      <div class="cta">
+        <a class="btn" href="privacy.html">See how your notes stay private</a>
+        <a href="mailto:eecosmic@gmail.com">Say hello</a>
+      </div>
+    </div>
+    <div>
+<!--ORB-START-->
+    <div class="stage" aria-hidden="true">
+      <div class="orb" id="orb">
+        <div class="face">
+          <div class="blush l"></div><div class="blush r"></div>
+          <div class="eyes"><div class="eye"><i class="c1"></i><i class="c2"></i></div><div class="eye"><i class="c1"></i><i class="c2"></i></div></div>
+          <svg class="mouth smile" viewBox="0 0 40 20" aria-hidden="true"><path d="M6 5 Q20 18 34 5" fill="none" stroke="#14392c" stroke-width="4" stroke-linecap="round"/></svg>
+          <svg class="mouth open" viewBox="0 0 44 30" aria-hidden="true"><path d="M4 4 Q22 7 40 4 Q38 27 22 27 Q6 27 4 4Z" fill="#14392c"/><path d="M13 22 Q22 15 31 22 Q27 27 22 27 Q17 27 13 22Z" fill="#F4A0A8"/></svg>
+        </div>
+        <span class="zz">z</span>
+      </div>
+    </div>
+<!--ORB-END-->
+      <p class="hint">This is Lumi. Move around, or tap to say hi.</p>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <section class="block" id="writing">
+    <div class="split">
+      <div>
+        <h2>Write without symbols</h2>
+        <p>Headings, bold text, lists, links and tables show up as you type. No code characters, nothing to learn, and nothing to clean up afterwards.</p>
+        <p>When you want your notes elsewhere, export them in standard formats. They are always yours to take.</p>
+      </div>
+      <div class="paper" aria-hidden="true">
+        <h3>Saturday plans</h3>
+        <p>Pick up the <b>cake</b> before noon, then meet <span class="tag">Riya</span> at the café.</p>
+        <ul class="ck"><li class="done">Book the table</li><li>Buy candles</li><li>Wrap the gift</li></ul>
+        <table><tr><th>Item</th><th>Cost</th></tr><tr><td>Cake</td><td>₹850</td></tr><tr><td>Candles</td><td>₹120</td></tr></table>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="features">
+    <h2>Made for everyday notes</h2>
+    <p>The things you reach for most, kept simple.</p>
+    <dl class="rows">
+      <div class="row"><dt>Notes that connect</dt><dd>Link one note to another and see which notes link back. Organize with folders and nested tags.</dd></div>
+      <div class="row"><dt>Tasks without clutter</dt><dd>A separate Tasks list with due dates and reminders, so your notes stay notes.</dd></div>
+      <div class="row"><dt>Today, ready to write</dt><dd>A daily note that sits at the top of your list and opens straight to writing.</dd></div>
+      <div class="row"><dt>Find anything fast</dt><dd>Instant search with filters for checklists, images, voice notes and reminders.</dd></div>
+      <div class="row"><dt>Voice and photos</dt><dd>Attach pictures and record voice notes. They are stored on your phone and nowhere else.</dd></div>
+      <div class="row"><dt>Looks the way you like</dt><dd>Light, dark or follow your system. Pick an accent color and a writing font.</dd></div>
+      <div class="row"><dt>Meet Lumi</dt><dd>A small companion that reacts to what you do. Lumi stays out of the way and never covers your writing.</dd></div>
+      <div class="row"><dt>Bring your notes</dt><dd>Import from Google Keep, Notion, Evernote or Markdown files, and back up whenever you want.</dd></div>
+    </dl>
+  </section>
+</div>
+
+<section class="band" id="privacy">
+  <div class="wrap">
+    <h2>Nothing leaves your phone.</h2>
+    <p>Ezinote has no account, no cloud, no ads and no tracking. Your notes live on your device, and you choose where any backup goes.</p>
+    <ul><li>100% offline</li><li>No data collected</li><li>Lock notes with your fingerprint or face</li></ul>
+    <a class="btn" href="privacy.html">Read the privacy policy</a>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="end">
+    <h2>Questions or ideas?</h2>
+    <p>Ezinote is built by one person, and every message gets read.</p>
+    <a class="btn" href="mailto:eecosmic@gmail.com">eecosmic@gmail.com</a>
+  </section>
+</div>
+
+<footer><div class="wrap"><span>Ezinote, a private notes app.</span><span><a href="privacy.html">Privacy policy</a><a href="mailto:eecosmic@gmail.com">Contact</a></span></div></footer>
+
+<script>
+(function(){
+//ORB-JS-START
+  var orb=document.getElementById('orb');
+  var calm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(orb){
+    var tx=0,ty=0,cx=0,cy=0,raf=0,sleepT=0,happyT=0;
+    var has=function(c){return orb.classList.contains(c)};
+    var paint=function(){orb.style.setProperty('--gx',cx.toFixed(2));orb.style.setProperty('--gy',cy.toFixed(2))};
+    var loop=function(){
+      cx+=(tx-cx)*.14;cy+=(ty-cy)*.14;paint();
+      raf=(Math.abs(tx-cx)>.02||Math.abs(ty-cy)>.02)?requestAnimationFrame(loop):0;
+    };
+    var go=function(){if(!raf)raf=requestAnimationFrame(loop)};
+    var rest=function(){clearTimeout(sleepT);sleepT=setTimeout(function(){
+      orb.classList.add('sleepy');tx=0;ty=5;go();},9000)};
+    var wake=function(){if(has('sleepy'))orb.classList.remove('sleepy');rest()};
+    var happy=function(){
+      wake();orb.classList.add('happy');clearTimeout(happyT);
+      happyT=setTimeout(function(){orb.classList.remove('happy')},1500);
+    };
+    orb.addEventListener('pointerdown',happy);
+    if(!calm){
+      window.addEventListener('pointermove',function(e){
+        var r=orb.getBoundingClientRect();
+        var dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
+        var d=Math.max(1,Math.hypot(dx,dy)),m=Math.min(1,d/220);
+        tx=dx/d*14*m;ty=dy/d*12*m;go();wake();
+      },{passive:true});
+      var blink=function(){
+        if(!has('happy')&&!has('sleepy')){
+          orb.classList.add('blink');
+          setTimeout(function(){orb.classList.remove('blink')},120);
+          if(Math.random()<.2)setTimeout(function(){orb.classList.add('blink');
+            setTimeout(function(){orb.classList.remove('blink')},110)},260);
+        }
+        setTimeout(blink,2600+Math.random()*3400);
+      };
+      setTimeout(blink,1800);
+    }
+    rest();
+  }
+//ORB-JS-END
+})();
+</script>
+</body>
+</html>
