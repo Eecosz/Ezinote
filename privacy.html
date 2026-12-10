@@ -4,43 +4,54 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ezinote Privacy Policy</title>
-<link rel="canonical" href="privacy.html">
-<meta name="description" content="Ezinote is a 100% offline notes app. Your notes never leave your phone. Read the full privacy policy.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%231F5A45'/%3E%3Ccircle cx='24' cy='29' r='4' fill='%23fff'/%3E%3Ccircle cx='40' cy='29' r='4' fill='%23fff'/%3E%3C/svg%3E">
+<meta name="description" content="Privacy Policy for Ezinote, a 100% offline notes app for Android. Ezinote does not collect, transmit or share personal information.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%2312795A'/%3E%3Ccircle cx='24' cy='29' r='4' fill='%23fff'/%3E%3Ccircle cx='40' cy='29' r='4' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,500&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#F5FAF7; --surface:#FFFFFF; --ink:#0C1F18; --ink2:#46594F; --line:#D5E4DB;
   --green:#12795A; --green2:#0E6449; --mint:#D6F3E4; --on-green:#FFFFFF;
-  --glow:rgba(43,217,160,.3); --focus:#12795A;
+  --deep:#0A2A21; --bright:#2BD9A0; --focus:#12795A;
   --serif:'Newsreader',Georgia,'Times New Roman',serif;
   --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --glow:rgba(43,217,160,.3);
 }
 @media (prefers-color-scheme:dark){
   :root{--bg:#08130F; --surface:#10221B; --ink:#E8F3EC; --ink2:#9DB5A9; --line:#1F392E;
-    --green:#3DDBA5; --green2:#2BC490; --mint:#123A2B; --on-green:#07140F;
-    --glow:rgba(43,217,160,.28); --focus:#3DDBA5;}
+    --green:#3DDBA5; --green2:#2BC490; --mint:#123A2B; --on-green:#07140F; --deep:#0C2A20; --focus:#3DDBA5}
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:var(--green);text-underline-offset:3px}
-a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-header.top{padding:22px 0}
-.brand{font:500 22px var(--serif);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:10px}
-.brand i{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#A8E0C2,var(--green2) 55%,var(--green));box-shadow:0 0 0 4px var(--glow)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:10px;font:600 15px/1 var(--sans);text-decoration:none;border:1px solid transparent;white-space:nowrap}
+.btn.ghost{color:#DDF3E8;border-color:rgba(255,255,255,.28)}
+.btn.ghost:hover{background:rgba(255,255,255,.08)}
+.btn.solid{background:var(--green);color:var(--on-green)}
+.btn.solid:hover{background:var(--green2)}
 
-/* hero */
-.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center;padding:36px 0 56px}
-h1{font:500 clamp(38px,6.2vw,66px)/1.05 var(--serif);letter-spacing:-.015em;margin:0 0 20px}
-h1 em{font-style:italic;color:var(--green)}
-.lede{font-size:19px;color:var(--ink2);max-width:34em;margin:0 0 26px}
-.facts{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
-.facts li{background:var(--mint);color:var(--green);font-weight:500;font-size:14px;padding:8px 14px;border-radius:999px}
-.updated{margin:22px 0 0;font-size:14px;color:var(--ink2)}
+.hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(#0B2F25,#071A14)}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(55% 80% at 80% 50%,rgba(43,217,160,.3),transparent 70%),
+  linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px) 0 0/52px 52px,
+  linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px) 0 0/52px 52px;
+  -webkit-mask-image:radial-gradient(85% 90% at 60% 40%,#000 40%,transparent 100%);mask-image:radial-gradient(85% 90% at 60% 40%,#000 40%,transparent 100%)}
+.hero .wrap{position:relative}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.brand{font:500 22px var(--serif);color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:10px}
+.brand i{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#B9EBD0,#2BD9A0 60%,#12795A)}
+.menu{display:flex;align-items:center;gap:22px}
+.menu a:not(.btn){color:#B7D3C5;text-decoration:none;font-size:15px;font-weight:500}
+.menu a:not(.btn):hover{color:#fff}
+.hero-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:24px;align-items:center;padding:30px 0 60px}
+h1{font:500 clamp(40px,5.4vw,60px)/1.05 var(--serif);letter-spacing:-.02em;margin:0 0 16px;color:#fff}
+.lede{font-size:18px;color:#B7D3C5;max-width:32em;margin:0 0 24px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
+.meta li{border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:6px 14px;font-size:13.5px;color:#CFE8DC}
 
 
 .stage{display:grid;place-items:center;min-height:310px;touch-action:manipulation}
@@ -71,60 +82,63 @@ h1 em{font-style:italic;color:var(--green)}
 @keyframes zz{50%{transform:translateY(-8px)}}
 @media (prefers-reduced-motion:reduce){.orb,.sleepy .zz{animation:none}.eye{transition:none}html{scroll-behavior:auto}}
 
-/* layout */
-.layout{display:grid;grid-template-columns:230px 1fr;gap:56px;padding-bottom:80px}
-nav.toc{position:sticky;top:24px;align-self:start;font-size:15px}
-nav.toc p{margin:0 0 10px;font-weight:600}
-nav.toc a{display:block;padding:7px 0 7px 14px;border-left:2px solid var(--line);color:var(--ink2);text-decoration:none}
-nav.toc a:hover,nav.toc a.on{color:var(--green);border-left-color:var(--green)}
-main section{padding:34px 0;border-top:1px solid var(--line)}
-main section:first-child{border-top:0;padding-top:0}
-h2{font:500 clamp(26px,3.6vw,34px)/1.2 var(--serif);margin:0 0 14px}
-p{margin:0 0 14px;max-width:40em}
-ul.plain{margin:0 0 14px;padding-left:20px;max-width:40em}
-ul.plain li{margin:6px 0}
-.promise{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--green);border-radius:14px;padding:22px 24px;max-width:40em}
-.promise p:last-child{margin:0}
-dl.rows{margin:0;max-width:44em}
-.row{display:grid;grid-template-columns:150px 1fr;gap:6px 22px;padding:14px 0;border-top:1px solid var(--line)}
-.row:last-child{border-bottom:1px solid var(--line)}
-.row dt{font-weight:600}
-.row dd{margin:0;color:var(--ink2)}
-.contact{display:inline-block;margin-top:6px;background:var(--green);color:var(--on-green);font-weight:600;padding:10px 18px;border-radius:10px;font-size:15px;text-decoration:none}
-.contact:hover{background:var(--green2)}
-footer{border-top:1px solid var(--line);padding:26px 0 44px;color:var(--ink2);font-size:14px}
+.sm{transform:scale(.8)}.hero .stage{min-height:250px}
 
-@media (max-width:860px){
-  .hero{grid-template-columns:1fr;padding-top:12px}
-  .stage{order:-1;min-height:250px}
-  .orb{width:170px;height:170px}
-  .eyes{gap:30px}.eye{width:25px;height:34px}
-  .layout{grid-template-columns:1fr;gap:0}
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:64px;padding:64px 0 96px}
+nav.toc{position:sticky;top:24px;align-self:start;font-size:14.5px}
+nav.toc p{margin:0 0 10px;font-weight:600;font-size:14px}
+nav.toc a{display:block;padding:6px 0 6px 14px;border-left:2px solid var(--line);color:var(--ink2);text-decoration:none;line-height:1.4}
+nav.toc a:hover,nav.toc a.on{color:var(--green);border-left-color:var(--green)}
+.doc{max-width:720px}
+.summary{background:var(--mint);border-radius:16px;padding:26px 28px;margin:0 0 12px}
+.summary h2{font:600 18px/1.3 var(--sans);margin:0 0 8px;letter-spacing:0;color:var(--green)}
+.summary p{margin:0;font-size:17px}
+.doc section{padding:38px 0 6px;border-top:1px solid var(--line);margin-top:34px}
+.doc section.first{border-top:0;margin-top:0;padding-top:20px}
+.doc h2{font:500 28px/1.2 var(--serif);letter-spacing:-.01em;margin:0 0 14px}
+.doc p{margin:0 0 14px}
+.doc ul{margin:0 0 16px;padding-left:22px}
+.doc li{margin:6px 0}
+.tw{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:6px 0 18px;background:var(--surface)}
+.tw table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px}
+.tw th,.tw td{padding:12px 16px;text-align:left;vertical-align:top;line-height:1.5}
+.tw th{background:var(--mint);color:var(--green);font-weight:600}
+.tw tr+tr td{border-top:1px solid var(--line)}
+.tw td:first-child{font-weight:600}
+.contact-box{background:var(--deep);color:#fff;border-radius:16px;padding:28px 30px;margin-top:8px}
+.contact-box p{color:#B7D3C5;margin:0 0 16px}
+.contact-box .btn{background:var(--bright);color:#062A1F}
+.contact-box .btn:hover{background:#5CE6B5}
+footer{border-top:1px solid var(--line);padding:24px 0 44px;color:var(--ink2);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+footer a{color:var(--ink2);margin-left:20px;text-decoration:none}
+footer a:hover{color:var(--green)}
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr;padding:6px 0 44px;gap:8px}
+  .stage{order:-1}
+  .sm{transform:scale(.62);margin:-40px 0}
+  .layout{grid-template-columns:1fr;gap:0;padding-top:40px}
   nav.toc{display:none}
-  .row{grid-template-columns:1fr}
+  .menu a:not(.btn){display:none}
+  .tw th,.tw td{padding:10px 12px}
 }
-.bar{display:flex;justify-content:space-between;align-items:center}
-.menu a{color:var(--ink2);text-decoration:none;margin-left:22px;font-size:15px;font-weight:500}
-.menu a:hover{color:var(--green)}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="top bar"><a class="brand" href="index.html"><i></i>Ezinote</a><nav class="menu" aria-label="Main"><a href="index.html">Home</a><a href="mailto:eecosmic@gmail.com">Contact</a></nav></header>
-
-  <div class="hero" id="top">
-    <div>
-      <h1>Your notes never leave <em>your phone.</em></h1>
-      <p class="lede">Ezinote works completely offline. There is no account, no cloud, no ads, and no tracking. This page explains, in plain words, what the app does and does not do with your information.</p>
-      <ul class="facts">
-        <li>100% offline</li>
-        <li>No account needed</li>
-        <li>No ads or analytics</li>
-        <li>No data collected</li>
-      </ul>
-      <p class="updated">Privacy policy for the Ezinote Android app. Last updated December 11, 2026.</p>
-    </div>
-    <div class="stage" aria-hidden="true">
+<section class="hero">
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="index.html"><i></i>Ezinote</a>
+      <nav class="menu" aria-label="Main"><a href="index.html">Home</a><a class="btn ghost" href="#contact">Contact</a></nav>
+    </header>
+    <div class="hero-grid">
+      <div>
+        <h1>Privacy Policy</h1>
+        <p class="lede">How Ezinote handles your information. The short answer: it stays on your device.</p>
+        <ul class="meta"><li>Effective December 11, 2026</li><li>Ezinote for Android</li></ul>
+      </div>
+      <div class="sm">
+<div class="stage" aria-hidden="true">
       <div class="orb" id="orb">
         <div class="face">
           <div class="blush l"></div><div class="blush r"></div>
@@ -135,106 +149,136 @@ footer{border-top:1px solid var(--line);padding:26px 0 44px;color:var(--ink2);fo
         <span class="zz">z</span>
       </div>
     </div>
+      </div>
+    </div>
   </div>
+</section>
 
+<div class="wrap">
   <div class="layout">
     <nav class="toc" aria-label="Contents">
-      <p>On this page</p>
-      <a href="#summary">The short version</a>
-      <a href="#stored">What stays on your device</a>
-      <a href="#backups">Backups and exports</a>
-      <a href="#permissions">Permissions</a>
-      <a href="#links">Links and support</a>
-      <a href="#sharing">Clipboard and sharing</a>
-      <a href="#children">Children</a>
-      <a href="#control">Your control</a>
-      <a href="#changes">Changes</a>
-      <a href="#contact">Contact</a>
+      <p>Contents</p>
+      <a href="#overview">1. Overview</a>
+      <a href="#collect">2. Information we collect</a>
+      <a href="#device">3. Information on your device</a>
+      <a href="#use">4. How information is used</a>
+      <a href="#backups">5. Backups, exports and sharing</a>
+      <a href="#permissions">6. Permissions</a>
+      <a href="#third">7. Third-party services and links</a>
+      <a href="#clipboard">8. Clipboard</a>
+      <a href="#security">9. Security</a>
+      <a href="#retention">10. Retention and deletion</a>
+      <a href="#children">11. Children's privacy</a>
+      <a href="#rights">12. Your choices and rights</a>
+      <a href="#changes">13. Changes to this policy</a>
+      <a href="#contact">14. Contact</a>
     </nav>
 
-    <main>
-      <section id="summary">
-        <h2>The short version</h2>
-        <div class="promise">
-          <p><strong>Ezinote does not collect, send, or share your data.</strong></p>
-          <p>Everything you write and create stays on your device. The app does not connect to the internet, and the developer never receives your notes, files, or usage information.</p>
-        </div>
+    <main class="doc">
+      <div class="summary">
+        <h2>Summary</h2>
+        <p>Ezinote does not collect, transmit, or share personal information. Your notes, attachments, tasks and settings are stored only on your device. The app has no accounts, no advertising, and no analytics.</p>
+      </div>
+
+      <section class="first" id="overview">
+        <h2>1. Overview</h2>
+        <p>This Privacy Policy explains how Ezinote ("Ezinote", "we", "us") handles information when you use the Ezinote app for Android. Ezinote is designed to work entirely offline. It is built so that we do not need, and do not receive, your personal information.</p>
       </section>
 
-      <section id="stored">
-        <h2>What stays on your device</h2>
-        <p>Ezinote stores the following only on your phone, in the app's private storage:</p>
-        <ul class="plain">
-          <li>Your notes, folders, tags, and links between notes</li>
-          <li>Photos and voice recordings you attach to notes</li>
+      <section id="collect">
+        <h2>2. Information we collect</h2>
+        <p>We do not collect personal information. Ezinote has no user accounts, does not connect to servers operated by us, and does not include advertising, analytics, or tracking tools. The app does not request internet permission.</p>
+      </section>
+
+      <section id="device">
+        <h2>3. Information on your device</h2>
+        <p>The following is created and stored only in the app's private storage on your device:</p>
+        <ul>
+          <li>Notes, folders, tags, and links between notes</li>
+          <li>Photos and voice recordings that you attach to notes</li>
           <li>Tasks, reminders, and their settings</li>
-          <li>App preferences such as theme, accent color, and fonts</li>
+          <li>App preferences, such as theme, accent color, and fonts</li>
           <li>Locked and Private notes, which are encrypted on the device</li>
         </ul>
-        <p><strong>Lumi,</strong> the companion in the app, adapts to simple counters such as the time of day you use the app and your writing streak. These counters stay on your device. Lumi never reads the content of your notes, and you can erase its habit data any time with <em>Reset Lumi's personality</em> in Settings.</p>
+        <p>This information never leaves your device unless you choose to back up, export, or share it. Any system-level backup you enable in Android is controlled by you and your device provider, not by us.</p>
+      </section>
+
+      <section id="use">
+        <h2>4. How information is used</h2>
+        <p>Information on your device is used only to provide the features you use: displaying and searching your notes, scheduling reminders, applying your appearance settings, and letting the in-app companion, Lumi, react to your activity.</p>
+        <p>Lumi adapts to simple local counters, such as the hours you use the app and your writing streak. Lumi never reads the content of your notes. You can erase these counters at any time with <strong>Reset Lumi's personality</strong> in Settings.</p>
       </section>
 
       <section id="backups">
-        <h2>Backups and exports</h2>
-        <p>Backups are created only when you ask for them, or on a schedule you turn on. You choose where they are saved, such as a folder on your phone or a storage service you already use. The developer has no access to those files.</p>
-        <p>If you protect locked notes in a backup with a passphrase, remember it. Without it, those notes cannot be recovered, and the developer cannot recover them for you.</p>
-        <p>When you export or share a note as text, PDF, or an image, the file goes where you send it. After that, it is under the control of the app you shared it with.</p>
+        <h2>5. Backups, exports and sharing</h2>
+        <p>Backups are created only when you request them or turn on a schedule. You choose where they are saved, such as a folder on your device or a storage service you already use. We do not receive or have access to these files.</p>
+        <p>If you protect locked notes in a backup with a passphrase, keep that passphrase safe. Without it, those notes cannot be recovered, and we are unable to recover them for you.</p>
+        <p>When you export or share a note as text, PDF, or an image, the file goes to the destination you select. From that point it is governed by the app or service that receives it.</p>
       </section>
 
       <section id="permissions">
-        <h2>Permissions and why Ezinote asks</h2>
-        <p>Ezinote asks only for what a feature needs, and only when you use that feature. It does not request internet access.</p>
-        <dl class="rows">
-          <div class="row"><dt>Notifications</dt><dd>To show reminders you set on notes and tasks.</dd></div>
-          <div class="row"><dt>Alarms</dt><dd>To deliver reminders at the time you chose, including after a restart.</dd></div>
-          <div class="row"><dt>Microphone</dt><dd>To record voice notes and, if your device supports it, dictate text on the device.</dd></div>
-          <div class="row"><dt>Camera and photos</dt><dd>To attach pictures or scan text into a note. Pictures are copied into the app only when you pick them.</dd></div>
-          <div class="row"><dt>Biometrics</dt><dd>To lock notes or the app with your fingerprint or face. Biometric data is handled by Android and never seen by Ezinote.</dd></div>
-        </dl>
+        <h2>6. Permissions</h2>
+        <p>Ezinote requests a permission only when a feature needs it. The app does not request internet access.</p>
+        <div class="tw"><table>
+          <colgroup><col style="width:30%"><col style="width:70%"></colgroup>
+          <tr><th>Permission</th><th>What it is used for</th></tr>
+          <tr><td>Notifications</td><td>Showing reminders that you set on notes and tasks.</td></tr>
+          <tr><td>Alarms</td><td>Delivering reminders at the time you chose, including after your device restarts.</td></tr>
+          <tr><td>Microphone</td><td>Recording voice notes and, if you use it, converting speech to text.</td></tr>
+          <tr><td>Camera</td><td>Taking pictures or scanning text to add to a note.</td></tr>
+          <tr><td>Photos and files</td><td>Attaching items you select, and saving or restoring backups in a location you choose.</td></tr>
+          <tr><td>Biometrics</td><td>Unlocking protected notes with your fingerprint or face. Biometric data is handled by Android and is never accessible to Ezinote.</td></tr>
+        </table></div>
       </section>
 
-      <section id="links">
-        <h2>Links and support</h2>
-        <p>When you tap a link in a note, it opens in your browser or the matching app on your phone. Ezinote does not track which links you open.</p>
-        <p>The Support screen offers optional ways to support the developer, through a UPI payment app or a Buy Me a Coffee page. These open outside Ezinote. Payments are handled by those services under their own terms, and Ezinote never sees your payment details. Supporting does not unlock anything in the app.</p>
+      <section id="third">
+        <h2>7. Third-party services and links</h2>
+        <p>Ezinote does not include third-party software that collects data about you. Links you open from a note, and the optional support links in Settings (UPI payment apps and Buy Me a Coffee), open in your browser or another app. Those services operate under their own privacy policies, and we receive no information about your activity there. Supporting Ezinote does not unlock any features.</p>
+        <p>If you use speech-to-text, the conversion is carried out by the speech recognition component of your device. Depending on your device and settings, Android may provide that service through a system provider whose privacy policy applies. Ezinote itself does not send your audio anywhere.</p>
       </section>
 
-      <section id="sharing">
-        <h2>Clipboard and sharing</h2>
-        <p>Ezinote reads the clipboard only when you choose to paste. It does not watch the clipboard in the background. When you copy text from a locked note, the app asks Android to treat it as sensitive where the system allows. If you use Send feedback or Report a problem, the app opens your email app with a message you can read and edit before sending. Nothing is sent without your action.</p>
+      <section id="clipboard">
+        <h2>8. Clipboard</h2>
+        <p>Ezinote reads the clipboard only when you choose to paste, and does not monitor it in the background. When you copy text from a locked note, the app asks Android to treat the copied text as sensitive, where your version of Android supports this.</p>
+      </section>
+
+      <section id="security">
+        <h2>9. Security</h2>
+        <p>Locked and Private notes are encrypted on your device and can be protected with biometrics or a PIN. No method of electronic storage is perfectly secure, so we recommend keeping your device updated and protected with a screen lock. If you create a passphrase-protected backup, store the passphrase somewhere safe.</p>
+      </section>
+
+      <section id="retention">
+        <h2>10. Retention and deletion</h2>
+        <p>We do not hold your data, so there is nothing for us to retain or delete on our side. On your device, you can delete individual notes, empty the Trash, clear Ezinote's storage in Android settings, or uninstall the app to remove all Ezinote data. Backups and exports that you created remain where you saved them until you delete them there.</p>
       </section>
 
       <section id="children">
-        <h2>Children</h2>
-        <p>Ezinote is a general-purpose notes app and is not directed at children. Because the app collects no data from anyone, it also collects none from children.</p>
+        <h2>11. Children's privacy</h2>
+        <p>Ezinote is a general-purpose notes app and is not directed at children. Because the app collects no personal information from anyone, it collects none from children.</p>
       </section>
 
-      <section id="control">
-        <h2>Your control</h2>
-        <ul class="plain">
-          <li>Delete a note, or move it to Trash and empty it, any time.</li>
-          <li>Erase everything by clearing Ezinote's storage in Android settings, or by uninstalling the app.</li>
-          <li>Export your notes at any time in standard formats, so you can take them elsewhere.</li>
-          <li>Turn off Lumi, reminders, and other features in Settings.</li>
-        </ul>
-        <p>Backups you saved yourself stay where you put them until you delete them.</p>
+      <section id="rights">
+        <h2>12. Your choices and rights</h2>
+        <p>You control your information directly in the app. You can edit or delete your content, export it in standard formats, turn off reminders and Lumi, and remove everything by clearing storage or uninstalling. Because we do not collect or hold personal information, there is no personal data held by us to access, correct, or delete. If you have any question about your privacy, please contact us.</p>
       </section>
 
       <section id="changes">
-        <h2>Changes to this policy</h2>
-        <p>If the app changes in a way that affects your privacy, this page will be updated and the date at the top will change. The app will not start collecting data without this policy saying so first.</p>
+        <h2>13. Changes to this policy</h2>
+        <p>If Ezinote changes in a way that affects your privacy, we will update this page and revise the effective date at the top. We will not begin collecting personal information without first updating this policy.</p>
       </section>
 
       <section id="contact">
-        <h2>Contact</h2>
-        <p>Questions about this policy or about Ezinote? Write to the developer.</p>
-        <a class="contact" href="mailto:eecosmic@gmail.com?subject=Ezinote%20privacy%20question">eecosmic@gmail.com</a>
+        <h2>14. Contact</h2>
+        <div class="contact-box">
+          <p>Questions about this policy or about how Ezinote handles your information? Email us and we will respond.</p>
+          <a class="btn" href="mailto:eecosmic@gmail.com?subject=Ezinote%20privacy%20question">eecosmic@gmail.com</a>
+        </div>
       </section>
     </main>
   </div>
-
-  <footer><div class="wrap">Ezinote, a private notes app. <a href="index.html">Back to the Ezinote home page</a></div></footer>
 </div>
+
+<footer><div class="wrap"><span>Ezinote, a private notes app.</span><span><a href="index.html">Home</a><a href="#contact">Contact</a></span></div></footer>
 
 <script>
 (function(){
@@ -283,12 +327,10 @@ footer{border-top:1px solid var(--line);padding:26px 0 44px;color:var(--ink2);fo
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){
       es.forEach(function(en){
-        if(en.isIntersecting){
-          links.forEach(function(l){l.classList.toggle('on',l.getAttribute('href')==='#'+en.target.id)});
-        }
+        if(en.isIntersecting){links.forEach(function(l){l.classList.toggle('on',l.getAttribute('href')==='#'+en.target.id)})}
       });
-    },{rootMargin:'-30% 0px -60% 0px'});
-    document.querySelectorAll('main section').forEach(function(s){io.observe(s)});
+    },{rootMargin:'-25% 0px -65% 0px'});
+    document.querySelectorAll('.doc section').forEach(function(s){io.observe(s)});
   }
 })();
 </script>
